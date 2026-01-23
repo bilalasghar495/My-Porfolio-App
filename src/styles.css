@@ -1,1 +1,439 @@
-/* You can add global styles to this file, and also import other style files */
+/* ============================================
+   DESIGN SYSTEM - GLOBAL STYLES
+   Dark-first Angular Portfolio Theme
+   Tailwind CSS v4 Configuration
+   ============================================ */
+
+/* Tailwind CSS directives */
+@import 'tailwindcss';
+
+/* ============================================
+   DESIGN SYSTEM CONFIGURATION
+   Using Tailwind v4 @theme directive
+   ============================================ */
+
+@theme {
+  /* ===== COLOR SYSTEM ===== */
+  /* Primary - Angular Red */
+  --color-primary-50: #ffe5eb;
+  --color-primary-100: #ffccd6;
+  --color-primary-200: #ff99ad;
+  --color-primary-300: #ff6685;
+  --color-primary-400: #ff335c;
+  --color-primary-500: #dd0031;
+  --color-primary-600: #b00027;
+  --color-primary-700: #83001d;
+  --color-primary-800: #560014;
+  --color-primary-900: #29000a;
+  --color-primary: #dd0031;
+
+  /* Background - Near-black / Charcoal */
+  --color-background: #0a0a0a;
+  --color-background-elevated: #121212;
+  --color-background-overlay: #1a1a1a;
+
+  /* Surface - Cards, containers */
+  --color-surface: #1e1e1e;
+  --color-surface-light: #2a2a2a;
+  --color-surface-lighter: #363636;
+
+  /* Text hierarchy */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #b3b3b3;
+  --color-text-tertiary: #808080;
+  --color-text-disabled: #4d4d4d;
+
+  /* Accent - Highlights & CTAs */
+  --color-accent: #00d4ff;
+  --color-accent-light: #33ddff;
+  --color-accent-dark: #00a8cc;
+
+  /* Semantic colors */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: #3b82f6;
+
+  /* ===== TYPOGRAPHY ===== */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Fira Code', 'Courier New', monospace;
+
+  /* Font sizes with line height */
+  --font-size-display-lg: 4rem;
+  --font-size-display-md: 3rem;
+  --font-size-display-sm: 2.5rem;
+  --font-size-h1: 2rem;
+  --font-size-h2: 1.5rem;
+  --font-size-h3: 1.25rem;
+  --font-size-h4: 1.125rem;
+  --font-size-body-lg: 1.125rem;
+  --font-size-body: 1rem;
+  --font-size-body-sm: 0.875rem;
+  --font-size-caption: 0.75rem;
+
+  /* ===== SPACING ===== */
+  --spacing-0_5: 0.125rem;
+  --spacing-1: 0.25rem;
+  --spacing-1_5: 0.375rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-20: 5rem;
+  --spacing-24: 6rem;
+  --spacing-32: 8rem;
+
+  /* ===== BORDER RADIUS ===== */
+  --radius-sm: 0.25rem;
+  --radius-DEFAULT: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-card: 0.75rem;
+  --radius-button: 0.5rem;
+
+  /* ===== BOX SHADOWS ===== */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-DEFAULT: 0 2px 4px 0 rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 8px 0 rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 16px 0 rgba(0, 0, 0, 0.6);
+  --shadow-xl: 0 12px 24px 0 rgba(0, 0, 0, 0.7);
+  --shadow-2xl: 0 24px 48px 0 rgba(0, 0, 0, 0.8);
+  --shadow-card: 0 4px 12px 0 rgba(0, 0, 0, 0.5);
+  --shadow-elevated: 0 8px 24px 0 rgba(0, 0, 0, 0.6);
+
+  /* ===== ANIMATIONS ===== */
+  --transition-quick: 150ms;
+  --transition-normal: 250ms;
+  --transition-slow: 350ms;
+
+  /* Animation definitions */
+  --animate-fade-in: fadeIn 0.3s ease-in-out;
+  --animate-slide-up: slideUp 0.3s ease-out;
+  --animate-slide-down: slideDown 0.3s ease-out;
+  --animate-scale-in: scaleIn 0.2s ease-out;
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { 
+      transform: translateY(10px);
+      opacity: 0;
+    }
+    to { 
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideDown {
+    from { 
+      transform: translateY(-10px);
+      opacity: 0;
+    }
+    to { 
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes scaleIn {
+    from { 
+      transform: scale(0.95);
+      opacity: 0;
+    }
+    to { 
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ===== TYPOGRAPHY HIERARCHY ===== */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font-size: var(--font-size-display-md);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: var(--font-size-display-sm);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: var(--font-size-h1);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h4 {
+  font-size: var(--font-size-h2);
+  font-weight: 600;
+}
+
+h5 {
+  font-size: var(--font-size-h3);
+  font-weight: 600;
+}
+
+h6 {
+  font-size: var(--font-size-h4);
+  font-weight: 600;
+}
+
+p {
+  font-size: var(--font-size-body);
+  color: var(--color-text-secondary);
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-quick) ease;
+}
+
+a:hover {
+  color: var(--color-primary-400);
+}
+
+/* ===== CODE BLOCKS ===== */
+code, pre {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-body-sm);
+}
+
+code {
+  background-color: var(--color-surface);
+  color: var(--color-accent);
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--radius-sm);
+}
+
+pre {
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+/* ===== SELECTION STYLES ===== */
+::selection {
+  background-color: rgba(221, 0, 49, 0.3);
+  color: var(--color-text-primary);
+}
+
+::-moz-selection {
+  background-color: rgba(221, 0, 49, 0.3);
+  color: var(--color-text-primary);
+}
+
+/* ===== SCROLLBAR STYLES ===== */
+/* Webkit browsers (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-light);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-surface-lighter);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-surface-light) var(--color-background);
+}
+
+/* ===== FOCUS STYLES ===== */
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================
+   UTILITY CLASSES
+   Reusable component patterns
+   ============================================ */
+
+.card {
+  background-color: var(--color-background-elevated);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 1.5rem;
+}
+
+.card-elevated {
+  background-color: var(--color-background-overlay);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-elevated);
+  padding: 1.5rem;
+}
+
+.glass {
+  background-color: rgba(30, 30, 30, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-surface-light);
+}
+
+.text-gradient-primary {
+  background: linear-gradient(to right, var(--color-primary), var(--color-primary-600));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-accent {
+  background: linear-gradient(to right, var(--color-accent), var(--color-accent-dark));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.container-custom {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-custom {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-custom {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* ============================================
+   USAGE GUIDE
+   ============================================
+
+   COLORS:
+   - Use CSS variables: var(--color-primary)
+   - Available colors:
+     * Primary: --color-primary (and shades 50-900)
+     * Background: --color-background, --color-background-elevated, --color-background-overlay
+     * Surface: --color-surface, --color-surface-light, --color-surface-lighter
+     * Text: --color-text-primary, --color-text-secondary, --color-text-tertiary
+     * Accent: --color-accent, --color-accent-light, --color-accent-dark
+     * Semantic: --color-success, --color-warning, --color-error, --color-info
+   
+   SPACING:
+   - Use CSS variables: var(--spacing-4)
+   - Available: 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32
+   
+   BORDER RADIUS:
+   - Use CSS variables: var(--radius-card)
+   - Available: sm, DEFAULT, md, lg, xl, 2xl, card, button
+   
+   SHADOWS:
+   - Use CSS variables: var(--shadow-card)
+   - Available: sm, DEFAULT, md, lg, xl, 2xl, card, elevated
+   
+   TYPOGRAPHY:
+   - Headings: Use h1-h6 elements
+   - Font sizes available as CSS variables:
+     * Display: --font-size-display-lg, --font-size-display-md, --font-size-display-sm
+     * Headings: --font-size-h1, --font-size-h2, --font-size-h3, --font-size-h4
+     * Body: --font-size-body-lg, --font-size-body, --font-size-body-sm
+     * Caption: --font-size-caption
+   
+   ANIMATIONS:
+   - Use CSS variables: var(--animate-fade-in)
+   - Available: --animate-fade-in, --animate-slide-up, --animate-slide-down, --animate-scale-in
+   - Transitions: --transition-quick (150ms), --transition-normal (250ms), --transition-slow (350ms)
+   
+   UTILITY CLASSES:
+   - .card - Standard card with shadow and padding
+   - .card-elevated - Elevated card with stronger shadow
+   - .glass - Glass morphism effect
+   - .text-gradient-primary - Primary gradient text
+   - .text-gradient-accent - Accent gradient text
+   - .container-custom - Responsive container with max-width
+   
+   CONSISTENCY:
+   - Always use CSS variables for colors, spacing, and other design tokens
+   - Never hardcode values
+   - Keep components simple and reusable
+   - Respect prefers-reduced-motion
+   
+   ============================================ */

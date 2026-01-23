@@ -1,0 +1,34 @@
+<!-- 
+  Footer Component
+  Simple footer positioned at the bottom of the page
+-->
+<footer class="w-full mt-auto">
+  <!-- Container wrapper for max-width and padding -->
+  <div class="container-custom">
+    <!-- Footer content with top border for visual separation -->
+    <div class="py-8 md:py-12" 
+         style="border-top: 1px solid var(--color-surface-light)">
+      
+      <!-- Centered content area -->
+      <div class="flex flex-col items-center justify-center gap-4 text-center">
+        
+        <!-- Copyright text -->
+        <p class="text-sm" style="color: var(--color-text-tertiary)">
+          © {{ currentYear }} Portfolio. All rights reserved.
+        </p>
+
+        <!-- Placeholder for social links or additional footer links -->
+        <!-- Will be populated when actual content is available -->
+        <div class="flex items-center gap-4">
+          <!-- Example structure (commented out): -->
+          <!-- 
+          <a href="#" class="text-sm">GitHub</a>
+          <a href="#" class="text-sm">LinkedIn</a>
+          <a href="#" class="text-sm">Twitter</a>
+          -->
+        </div>
+
+      </div>
+    </div>
+  </div>
+</footer>

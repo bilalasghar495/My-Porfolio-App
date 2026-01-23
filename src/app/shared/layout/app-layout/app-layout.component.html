@@ -1,0 +1,27 @@
+<!-- 
+  App Layout Component
+  Main application shell with navbar, content area, and footer
+-->
+
+<!-- 
+  Main wrapper - uses flexbox to create sticky footer layout
+  min-h-screen ensures the layout fills the full viewport height
+-->
+<div class="flex flex-col min-h-screen">
+  
+  <!-- Navbar - always at the top -->
+  <app-navbar />
+
+  <!-- 
+    Main content area - grows to fill available space
+    flex-1 ensures this section expands to push footer to bottom
+    Router outlet renders the active route's component here
+  -->
+  <main class="flex-1">
+    <router-outlet />
+  </main>
+
+  <!-- Footer - pushed to bottom of the page -->
+  <app-footer />
+
+</div>
