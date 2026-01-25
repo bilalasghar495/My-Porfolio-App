@@ -1,0 +1,39 @@
+/* 
+ * Skeleton base styles with shimmer animation
+ * Uses design system colors and smooth transitions
+ */
+.skeleton-loader {
+  /* Background with subtle gradient */
+  background: linear-gradient(
+    90deg,
+    #1A1A1A 0%,
+    #2A2A2A 50%,
+    #1A1A1A 100%
+  );
+  
+  /* Shimmer effect using background-size and animation */
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  
+  /* Default styling */
+  border-radius: 8px;
+  min-height: 20px;
+}
+
+/* Shimmer keyframe animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-loader {
+    animation: none;
+    background: #1A1A1A;
+  }
+}

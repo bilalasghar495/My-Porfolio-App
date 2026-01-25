@@ -1,0 +1,107 @@
+// Custom styles for template detail page
+
+// Smooth scrolling for sticky sidebar
+.lg\:sticky {
+  scroll-margin-top: 2rem;
+}
+
+// Enhanced hover effects for tech stack cards
+.tech-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -8px rgba(var(--primary), 0.2);
+  }
+}
+
+// Preview image zoom animation
+.preview-zoom {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:hover {
+    transform: scale(1.02);
+  }
+}
+
+// Folder structure tree lines
+.folder-tree-item {
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    left: -12px;
+    top: 50%;
+    width: 8px;
+    height: 1px;
+    background-color: rgba(var(--border), 0.3);
+  }
+}
+
+// Gradient text for headings
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// Pulse animation for live demo badge
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.pulse-badge {
+  animation: pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+// Custom scrollbar for folder structure
+.folder-structure-container {
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: rgba(var(--surface), 0.5);
+    border-radius: 3px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: rgba(var(--primary), 0.3);
+    border-radius: 3px;
+    
+    &:hover {
+      background: rgba(var(--primary), 0.5);
+    }
+  }
+}
+
+// Feature card hover glow effect
+.feature-card-glow {
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  
+  &:hover::after {
+    opacity: 0.3;
+  }
+}

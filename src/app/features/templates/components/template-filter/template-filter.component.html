@@ -1,0 +1,10 @@
+<div class="flex flex-wrap gap-3">
+  <!-- Category filter buttons -->
+  <button
+    *ngFor="let category of categories"
+    (click)="onCategorySelect(category)"
+    [class]="getButtonClasses(category)"
+    type="button">
+    {{ category }}
+  </button>
+</div>

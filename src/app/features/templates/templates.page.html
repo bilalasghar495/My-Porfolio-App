@@ -1,0 +1,42 @@
+<app-page-wrapper>
+  <!-- Page header -->
+  <div class="mb-12 text-center">
+    <h1 class="text-4xl md:text-5xl font-bold text-text-primary mb-4">
+      Template Marketplace
+    </h1>
+    <p class="text-lg text-text-secondary max-w-2xl mx-auto">
+      Professional Angular templates built with modern best practices.
+      Choose from dashboards, landing pages, and complete business sites.
+    </p>
+  </div>
+
+  <!-- Category filter -->
+  <div class="mb-8 flex justify-center">
+    <app-template-filter
+      [selectedCategory]="selectedCategory()"
+      (categorySelected)="onCategorySelected($event)" />
+  </div>
+
+  <!-- Templates count -->
+  <div class="mb-6">
+    <p class="text-sm text-text-secondary">
+      Showing {{ filteredTemplates().length }} template{{ filteredTemplates().length !== 1 ? 's' : '' }}
+    </p>
+  </div>
+
+  <!-- Templates grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <app-template-card
+      *ngFor="let template of filteredTemplates()"
+      [template]="template" />
+  </div>
+
+  <!-- Empty state -->
+  <div 
+    *ngIf="filteredTemplates().length === 0"
+    class="text-center py-16">
+    <p class="text-text-secondary text-lg">
+      No templates found in this category.
+    </p>
+  </div>
+</app-page-wrapper>

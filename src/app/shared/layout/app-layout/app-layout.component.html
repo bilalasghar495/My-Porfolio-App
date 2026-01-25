@@ -1,0 +1,13 @@
+<!-- Main application shell with fixed navbar, scrollable content, and footer -->
+<div class="min-h-screen flex flex-col bg-background">
+  <!-- Navbar: Fixed at top -->
+  <app-navbar class="sticky top-0 z-50" />
+
+  <!-- Main content area: Router outlet for page content -->
+  <main class="flex-1">
+    <router-outlet />
+  </main>
+
+  <!-- Footer: At bottom -->
+  <app-footer />
+</div>

@@ -1,0 +1,14 @@
+// No custom styles - using Tailwind utilities only
+.profile-img {
+  filter: brightness(1.05) contrast(1.1);
+  mask-image: radial-gradient(
+    circle at center,
+    rgba(0,0,0,1) 60%,
+    rgba(0,0,0,0) 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle at center,
+    rgba(0,0,0,1) 60%,
+    rgba(0,0,0,0) 100%
+  );
+}

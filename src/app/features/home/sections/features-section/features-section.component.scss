@@ -1,0 +1,8 @@
+/* Hover micro-interaction for template cards */
+.template-card-hover {
+  transition: transform 0.3s ease-out;
+}
+
+.template-card-hover:hover {
+  transform: translateY(-8px);
+}

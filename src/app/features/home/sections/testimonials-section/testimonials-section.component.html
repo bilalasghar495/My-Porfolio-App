@@ -1,0 +1,43 @@
+<section class="py-20 px-4">
+  <div class="max-w-7xl mx-auto">
+    <!-- Section Header -->
+    <div appScrollReveal [animation]="'fade-up'" class="text-center mb-16">
+      <h2 class="text-3xl md:text-5xl font-bold text-text-primary mb-4">
+        Loved by <span class="text-primary">Developers</span>
+      </h2>
+      <p class="text-lg text-text-secondary max-w-2xl mx-auto">
+        What developers say about these Angular templates
+      </p>
+    </div>
+    
+    <!-- Testimonials Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      @for (testimonial of testimonials; track testimonial.id; let i = $index) {
+        <div appScrollReveal [animation]="'fade-up'" [delay]="i * 80" class="testimonial-card-hover">
+          <app-card>
+            <!-- Testimonial Content -->
+            <p class="text-text-secondary leading-relaxed mb-6 italic">
+              "{{ testimonial.feedback }}"
+            </p>
+            
+            <!-- User Info -->
+            <div class="flex items-center gap-4 pt-4 border-t border-border">
+              <!-- Avatar Placeholder -->
+              <div class="w-12 h-12 bg-primary/20 rounded-full flex-shrink-0"></div>
+              
+              <!-- Name and Role -->
+              <div>
+                <div class="font-semibold text-text-primary">
+                  {{ testimonial.name }}
+                </div>
+                <div class="text-sm text-text-secondary">
+                  {{ testimonial.role }}
+                </div>
+              </div>
+            </div>
+          </app-card>
+        </div>
+      }
+    </div>
+  </div>
+</section>

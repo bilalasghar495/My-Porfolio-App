@@ -1,0 +1,64 @@
+<section class="py-20 px-4">
+  <div class="max-w-7xl mx-auto">
+    <!-- Section Header -->
+    <div appScrollReveal [animation]="'fade-up'" class="text-center mb-16">
+      <h2 class="text-3xl md:text-5xl font-bold text-text-primary mb-4">
+        Interactive <span class="text-primary">Portfolio</span>
+      </h2>
+      <p class="text-lg text-text-secondary max-w-2xl mx-auto">
+        Explore my collection of responsive, modern Angular applications
+      </p>
+    </div>
+    
+    <!-- Portfolio Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      @for (template of templates; track template.id; let i = $index) {
+        <div appScrollReveal [animation]="'zoom-in'" [delay]="i * 100" class="template-card-hover group">
+          <div class="bg-surface rounded-2xl overflow-hidden border border-border hover:border-primary/50 transition-all duration-300 shadow-card hover:shadow-elevated">
+            <!-- Template Preview Image -->
+            <div class="relative overflow-hidden bg-gradient-to-br" [style.background]="template.gradient">
+              <div class="aspect-[4/3] flex items-center justify-center p-8">
+                <div class="text-center">
+                  <div class="text-6xl mb-4">
+                    @if (template.id === 1) {
+                      <i class="fa-solid fa-chart-line text-white"></i>
+                    } @else if (template.id === 2) {
+                      <i class="fa-solid fa-rocket text-white"></i>
+                    } @else if (template.id === 3) {
+                      <i class="fa-solid fa-briefcase text-white"></i>
+                    }
+                  </div>
+                  <div class="text-xl font-bold text-white">{{ template.name }}</div>
+                </div>
+              </div>
+              <!-- Overlay on hover -->
+              <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                <button class="bg-primary hover:bg-primary-light text-white px-6 py-3 rounded-lg font-medium transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                  View Details
+                </button>
+              </div>
+            </div>
+            
+            <!-- Template Info -->
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-text-primary mb-2">
+                {{ template.title }}
+              </h3>
+              <p class="text-text-secondary text-sm mb-4 leading-relaxed">
+                {{ template.description }}
+              </p>
+              <!-- Tags -->
+              <div class="flex flex-wrap gap-2">
+                @for (tag of template.tags; track tag) {
+                  <span class="px-3 py-1 bg-background-elevated rounded-full text-xs text-text-secondary">
+                    {{ tag }}
+                  </span>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
