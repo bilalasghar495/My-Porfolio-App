@@ -1,0 +1,344 @@
+<section class="py-5 px-4 bg-black">
+  <div class="max-w-6xl mx-auto">
+    
+    <!-- Section Header -->
+    <!-- <div appScrollReveal [animation]="'fade-up'" class="text-center mb-16">
+      <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">
+        Have a Project in <span class="text-red-500">Mind?</span>
+      </h2>
+      <p class="text-lg text-gray-400 max-w-2xl mx-auto">
+        Tell me about your idea and I will help turn it into a real product.
+      </p>
+    </div> -->
+
+    <!-- What I Can Build Section -->
+    <div appScrollReveal [animation]="'fade-up'" [delay]="100" class="mb-12">
+      <h3 class="text-xl md:text-2xl font-bold text-white mb-6 text-center">
+        What I Can Build
+      </h3>
+      
+      <!-- Auto-scrolling container -->
+      <div class="features-scroll-container">
+        <div class="features-scroll-track">
+          <!-- First set of features -->
+          @for (feature of features; track feature.id) {
+            <div class="feature-card group">
+              <div class="feature-icon-wrapper">
+                <i [class]="feature.icon + ' text-white text-lg'"></i>
+              </div>
+              <p class="feature-title">{{ feature.title }}</p>
+            </div>
+          }
+          <!-- Duplicate set for seamless loop -->
+          @for (feature of features; track 'duplicate-' + feature.id) {
+            <div class="feature-card group">
+              <div class="feature-icon-wrapper">
+                <i [class]="feature.icon + ' text-white text-lg'"></i>
+              </div>
+              <p class="feature-title">{{ feature.title }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Project Request Form Card -->
+    <div appScrollReveal [animation]="'fade-up'" [delay]="200" class="bg-gradient-to-br from-gray-900/80 to-black/80 backdrop-blur-xl rounded-3xl p-8 md:p-12 border border-gray-800 relative overflow-hidden shadow-2xl">
+      <!-- Decorative background elements -->
+      <div class="absolute top-0 right-0 w-40 h-40 bg-red-500/5 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 left-0 w-40 h-40 bg-purple-500/5 rounded-full blur-3xl"></div>
+      
+      <div class="relative z-10">
+        <form (ngSubmit)="onSubmit($event)" class="space-y-6">
+          
+          <!-- Full Name -->
+          <div class="form-group">
+            <label for="fullName" class="form-label">
+              Full Name <span class="text-red-500">*</span>
+            </label>
+            <div class="form-input-wrapper">
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                [(ngModel)]="formData.fullName"
+                placeholder="John Doe"
+                class="form-input"
+                required
+                aria-required="true"
+              />
+              <div class="form-icon">
+                <i class="fa-solid fa-user text-gray-600"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Email Address -->
+          <div class="form-group">
+            <label for="email" class="form-label">
+              Email Address <span class="text-red-500">*</span>
+            </label>
+            <div class="form-input-wrapper">
+              <input
+                type="email"
+                id="email"
+                name="email"
+                [(ngModel)]="formData.email"
+                placeholder="john@example.com"
+                class="form-input"
+                required
+                aria-required="true"
+              />
+              <div class="form-icon">
+                <i class="fa-solid fa-envelope text-gray-600"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Type -->
+          <div class="form-group">
+            <label for="projectType" class="form-label">
+              Project Type <span class="text-red-500">*</span>
+            </label>
+            <div class="form-select-wrapper">
+              <select
+                id="projectType"
+                name="projectType"
+                [(ngModel)]="formData.projectType"
+                class="form-select"
+                required
+                aria-required="true"
+              >
+                <option value="">Select project type</option>
+                @for (type of projectTypes; track type) {
+                  <option [value]="type">{{ type }}</option>
+                }
+              </select>
+              <div class="form-icon">
+                <i class="fa-solid fa-chevron-down text-gray-600"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Description -->
+          <div class="form-group">
+            <label for="projectDescription" class="form-label">
+              Project Description <span class="text-red-500">*</span>
+            </label>
+            <textarea
+              id="projectDescription"
+              name="projectDescription"
+              [(ngModel)]="formData.projectDescription"
+              rows="6"
+              placeholder="Describe your project idea, goals, and any specific requirements..."
+              class="form-textarea"
+              required
+              aria-required="true"
+            ></textarea>
+            <div class="text-right mt-2">
+              <span class="text-sm text-gray-500">{{ formData.projectDescription.length }} / 1000</span>
+            </div>
+          </div>
+
+          <!-- Pricing Mode Selection -->
+          <div class="form-group">
+            <label class="form-label mb-3 block">
+              Pricing Mode <span class="text-red-500">*</span>
+            </label>
+            <div class="flex gap-6">
+              <label class="flex items-center space-x-3 cursor-pointer">
+                <input
+                  type="radio"
+                  name="pricingMode"
+                  value="complete"
+                  [(ngModel)]="pricingMode"
+                  class="radio-button"
+                  checked
+                />
+                <span class="text-gray-300 font-medium">Complete project amount</span>
+              </label>
+              <label class="flex items-center space-x-3 cursor-pointer">
+                <input
+                  type="radio"
+                  name="pricingMode"
+                  value="perHour"
+                  [(ngModel)]="pricingMode"
+                  class="radio-button"
+                />
+                <span class="text-gray-300 font-medium">Per-hour pricing</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Budget Range, Custom Amount, and Timeline Row -->
+          @if (pricingMode === 'perHour') {
+            <!-- Per-hour mode: Show only Custom Amount (per-hour) and Timeline -->
+            <div class="grid md:grid-cols-2 gap-6">
+              <!-- Custom Amount (Per Hour) -->
+              <div class="form-group">
+                <label for="customAmount" class="form-label">
+                  Rate Per Hour <span class="text-gray-500 text-sm">(Optional)</span>
+                </label>
+                <div class="form-input-wrapper">
+                  <input
+                    type="number"
+                    id="customAmount"
+                    name="customAmount"
+                    [(ngModel)]="formData.customAmount"
+                    placeholder="Enter hourly rate"
+                    class="form-input"
+                    min="0"
+                    step="0.01"
+                  />
+                  <div class="form-icon">
+                    <i class="fa-solid fa-dollar-sign text-gray-600"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Timeline -->
+              <div class="form-group">
+                <label for="timeline" class="form-label">
+                  Timeline
+                </label>
+                <div class="form-select-wrapper">
+                  <select
+                    id="timeline"
+                    name="timeline"
+                    [(ngModel)]="formData.timeline"
+                    class="form-select"
+                  >
+                    <option value="">Select timeline</option>
+                    @for (timeline of timelines; track timeline) {
+                      <option [value]="timeline">{{ timeline }}</option>
+                    }
+                  </select>
+                  <div class="form-icon">
+                    <i class="fa-solid fa-calendar text-gray-600"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          } @else {
+            <!-- Standard mode: Show all three fields -->
+            <div class="grid md:grid-cols-3 gap-6">
+              <!-- Budget Range -->
+              <div class="form-group">
+                <label for="budgetRange" class="form-label">
+                  Budget Range
+                </label>
+                <div class="form-select-wrapper">
+                  <select
+                    id="budgetRange"
+                    name="budgetRange"
+                    [(ngModel)]="formData.budgetRange"
+                    class="form-select"
+                  >
+                    <option value="">Select budget range</option>
+                    @for (budget of budgetRanges; track budget) {
+                      <option [value]="budget">{{ budget }}</option>
+                    }
+                  </select>
+                  <div class="form-icon">
+                    <i class="fa-solid fa-dollar-sign text-gray-600"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Custom Amount -->
+              <div class="form-group">
+                <label for="customAmount" class="form-label">
+                  Custom Amount <span class="text-gray-500 text-sm">(Optional)</span>
+                </label>
+                <div class="form-input-wrapper">
+                  <input
+                    type="number"
+                    id="customAmount"
+                    name="customAmount"
+                    [(ngModel)]="formData.customAmount"
+                    placeholder="Enter amount"
+                    class="form-input"
+                    min="0"
+                    step="0.01"
+                  />
+                  <div class="form-icon">
+                    <i class="fa-solid fa-dollar-sign text-gray-600"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Timeline -->
+              <div class="form-group">
+                <label for="timeline" class="form-label">
+                  Timeline
+                </label>
+                <div class="form-select-wrapper">
+                  <select
+                    id="timeline"
+                    name="timeline"
+                    [(ngModel)]="formData.timeline"
+                    class="form-select"
+                  >
+                    <option value="">Select timeline</option>
+                    @for (timeline of timelines; track timeline) {
+                      <option [value]="timeline">{{ timeline }}</option>
+                    }
+                  </select>
+                  <div class="form-icon">
+                    <i class="fa-solid fa-calendar text-gray-600"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+
+          <!-- Optional File Attachment UI (Design Only) -->
+          <div class="form-group">
+            <label class="form-label">
+              File Attachment <span class="text-gray-500 text-sm">(Optional)</span>
+            </label>
+            <div class="file-attachment-ui">
+              <div class="file-attachment-content">
+                <i class="fa-solid fa-paperclip text-gray-400 text-xl"></i>
+                <div class="file-attachment-text">
+                  <p class="text-sm text-gray-300 font-medium">Click to attach files</p>
+                  <p class="text-xs text-gray-500">Design files, documents, or reference materials</p>
+                </div>
+              </div>
+              <button type="button" class="file-attachment-button" disabled>
+                <i class="fa-solid fa-plus text-gray-400"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-4">
+            <button
+              type="submit"
+              [disabled]="isSubmitting()"
+              class="submit-button"
+            >
+              @if (isSubmitting()) {
+                <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span>Sending...</span>
+              } @else {
+                <span>Send Project Request</span>
+                <i class="fa-solid fa-paper-plane"></i>
+              }
+            </button>
+          </div>
+
+          <!-- Success/Error Message -->
+          @if (submitMessage()) {
+            <div [class]="'message-alert ' + (submitSuccess() ? 'message-success' : 'message-error')">
+              <p>{{ submitMessage() }}</p>
+            </div>
+          }
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

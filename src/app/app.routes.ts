@@ -26,12 +26,16 @@ export const routes: Routes = [
         loadComponent: () => import('./features/template-detail/template-detail.page').then(m => m.TemplateDetailPage)
       },
       {
+        path: 'blog',
+        loadComponent: () => import('./features/blog/blog.page').then(m => m.BlogPage)
+      },
+      {
         path: 'about',
         loadComponent: () => import('./features/about/about.page').then(m => m.AboutPage)
       },
       {
-        path: 'contact',
-        loadComponent: () => import('./features/contact/contact.page').then(m => m.ContactPage)
+        path: 'project-request',
+        loadComponent: () => import('./features/project-request/project-request.page').then(m => m.ProjectRequestPage)
       }
     ]
   }

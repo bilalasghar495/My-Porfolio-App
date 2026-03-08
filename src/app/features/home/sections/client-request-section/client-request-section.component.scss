@@ -1,0 +1,224 @@
+/**
+ * Client Request Section Styles
+ * Clean, lightweight styles following the project's design system
+ */
+
+// Form Group
+.form-group {
+  @apply space-y-2;
+}
+
+// Form Label
+.form-label {
+  @apply block text-gray-300 font-medium text-sm;
+}
+
+// Form Input Wrapper
+.form-input-wrapper {
+  @apply relative;
+}
+
+// Form Input
+.form-input {
+  @apply w-full bg-gray-900/50 border border-gray-700 rounded-xl px-4 py-3.5 pr-12 text-white placeholder-gray-500 
+         focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/20 
+         transition-all duration-300;
+}
+
+// Form Select Wrapper
+.form-select-wrapper {
+  @apply relative;
+}
+
+// Form Select
+.form-select {
+  @apply w-full bg-gray-900/50 border border-gray-700 rounded-xl px-4 py-3.5 pr-12 text-white 
+         focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/20 
+         transition-all duration-300 appearance-none cursor-pointer;
+  
+  option {
+    @apply bg-gray-900 text-white;
+  }
+}
+
+// Form Textarea
+.form-textarea {
+  @apply w-full bg-gray-900/50 border border-gray-700 rounded-xl px-4 py-3.5 text-white placeholder-gray-500 
+         focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/20 
+         transition-all duration-300 resize-none;
+}
+
+// Form Icon
+.form-icon {
+  @apply absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none;
+}
+
+// Radio Button Styles
+.radio-button {
+  @apply w-5 h-5 bg-gray-800 border-2 border-gray-700 cursor-pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  border-radius: 50%;
+  position: relative;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    @apply border-red-500;
+  }
+
+  &:focus {
+    @apply outline-none ring-2 ring-red-500/50;
+  }
+
+  &:checked {
+    @apply border-red-500;
+    background-color: transparent;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #ef4444; // red-500
+    }
+  }
+}
+
+// File Attachment UI (Design Only)
+.file-attachment-ui {
+  @apply bg-gray-900/30 border-2 border-dashed border-gray-700 rounded-xl p-6 
+         hover:border-red-500/50 transition-all duration-300 flex items-center justify-between;
+}
+
+.file-attachment-content {
+  @apply flex items-center gap-4 flex-1;
+}
+
+.file-attachment-text {
+  @apply flex flex-col gap-1;
+}
+
+.file-attachment-button {
+  @apply w-10 h-10 bg-gray-800 border border-gray-700 rounded-lg flex items-center justify-center 
+         cursor-not-allowed opacity-50;
+}
+
+// Submit Button
+.submit-button {
+  @apply w-full bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600 
+         text-white font-bold py-4 rounded-xl transition-all duration-300 
+         hover:shadow-lg hover:shadow-red-500/50 hover:scale-[1.02] 
+         disabled:opacity-50 disabled:cursor-not-allowed 
+         flex items-center justify-center gap-2;
+}
+
+// Message Alert
+.message-alert {
+  @apply p-4 rounded-xl border text-center font-medium;
+}
+
+.message-success {
+  @apply bg-green-500/10 border-green-500/30 text-green-400;
+}
+
+.message-error {
+  @apply bg-red-500/10 border-red-500/30 text-red-400;
+}
+
+// Features Auto-Scroll Container
+.features-scroll-container {
+  @apply relative overflow-hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+.features-scroll-track {
+  @apply flex gap-4;
+  animation: scroll-horizontal 30s linear infinite;
+  width: fit-content;
+}
+
+// Feature Card Styles
+.feature-card {
+  @apply bg-gradient-to-br from-gray-900/80 to-black/80 backdrop-blur-xl rounded-xl p-4 border border-gray-800 
+         hover:border-red-500/50 transition-all duration-300 text-center flex-shrink-0;
+  min-width: 180px;
+  
+  @media (min-width: 768px) {
+    min-width: 200px;
+  }
+}
+
+.feature-icon-wrapper {
+  @apply w-12 h-12 bg-gradient-to-br from-red-500/20 to-purple-500/20 rounded-lg flex items-center justify-center mx-auto mb-3 
+         group-hover:scale-110 transition-transform duration-300;
+}
+
+.feature-title {
+  @apply text-sm text-gray-300 font-medium;
+}
+
+// Auto-scroll Animation
+@keyframes scroll-horizontal {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+// Pause animation on hover for better UX
+.features-scroll-container:hover .features-scroll-track {
+  animation-play-state: paused;
+}
+
+// Mobile Responsive Adjustments
+@media (max-width: 768px) {
+  .form-group {
+    @apply space-y-2;
+  }
+  
+  .form-input,
+  .form-select,
+  .form-textarea {
+    @apply py-3 text-sm;
+  }
+  
+  .file-attachment-ui {
+    @apply p-4 flex-col gap-4;
+  }
+  
+  .file-attachment-content {
+    @apply w-full;
+  }
+  
+  .file-attachment-button {
+    @apply w-full;
+  }
+  
+  .feature-card {
+    min-width: 160px;
+  }
+  
+  .features-scroll-track {
+    animation-duration: 25s;
+  }
+}

@@ -1,1 +1,50 @@
-// No custom styles - using Tailwind utilities only
+.skills-scroll-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+.skills-scroll-wrapper {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+  animation: scroll-infinite 20s linear infinite;
+  will-change: transform;
+}
+
+.skill-card {
+  width: 200px;
+  min-width: 200px;
+  flex-shrink: 0;
+}
+
+/* Seamless infinite scroll animation */
+/* Moves from 0 to -50% to create seamless loop */
+/* Since duplicatedTechStack contains items twice, */
+/* when first set moves out, second set is already visible */
+@keyframes scroll-infinite {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-50% - 0.75rem));
+  }
+}
+
+.skills-scroll-wrapper:hover {
+  animation-play-state: paused;
+}
